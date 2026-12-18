@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TIWAL Tower, Riyadh</title>
+<meta name="description" content="TIWAL, an office and commercial tower at King Fahd Road and Anas Ibn Malik Road, Riyadh. Design Studio 6, Systems.">
+<meta name="theme-color" content="#8f7f8c">
+<meta property="og:title" content="TIWAL Tower, Riyadh">
+<meta property="og:description" content="A journey from the street to the crown.">
+<meta property="og:image" content="img/dusk-m.webp">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/alexandria-lat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="loading">
+
+<div id="loader" role="status" aria-label="Loading">
+  <div class="fins" aria-hidden="true"></div>
+</div>
+
+<header id="bar">
+  <a class="word" href="#top" aria-label="TIWAL, back to the start">TIWAL</a>
+  <nav id="menu" aria-label="Sections">
+    <a href="#top">Journey</a><a href="#floors">Floors</a><a href="#systems">Systems</a><a href="#west">Envelope</a><a href="#presentation">Presentation</a><a href="#film">Film</a><a href="#credits">Credits</a>
+  </nav>
+  <button id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+
+<main>
+<section id="top" aria-label="Journey from the street to the crown">
+  <div id="stage">
+    <canvas id="c" aria-hidden="true"></canvas>
+    <div id="plates" aria-hidden="true"></div>
+    <div id="shade" aria-hidden="true"></div>
+    <div id="caps"></div>
+    <div id="lift" aria-hidden="true"><span>Level</span><b>01</b></div>
+    <div id="alt" aria-hidden="true"><i></i><em><b>0.00</b> m</em></div>
+    <div id="ctl"><button id="play"><span>Play the journey</span></button></div>
+  </div>
+</section>
+
+<section id="floors">
+  <div class="wrap">
+    <h2>Thirty-six floors, three ways of using them</h2>
+    <p class="lead">Shops and public halls fill the podium. Offices take everything above it, first across two wings, then across one. Choose a part of the tower to open its plan.</p>
+    <div class="floorgrid">
+      <div id="stack"></div>
+      <figure id="plan"><div class="sheet"><img alt=""></div><figcaption><h3></h3><p></p><dl></dl></figcaption></figure>
+    </div>
+    <dl class="totals">
+      <div><dt>Office floors</dt><dd>37,340 m²</dd></div>
+      <div><dt>Commercial podium</dt><dd>7,009 m²</dd></div>
+      <div><dt>Basement parking</dt><dd>4,066 m²</dd></div>
+      <div><dt>Land</dt><dd>9,000 m²</dd></div>
+    </dl>
+    <p class="note">Floor areas are gross slab areas measured from the architectural model.</p>
+  </div>
+</section>
+
+<section id="systems" aria-label="Building systems">
+  <div id="sysstage">
+    <canvas id="sc" aria-hidden="true"></canvas>
+    <svg id="leads" aria-hidden="true"></svg>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="sysintro"><h2>Under the stone</h2></div>
+    <div id="systext"></div>
+    <div id="systabs" role="group" aria-label="Choose a system"></div>
+  </div>
+</section>
+
+<section id="west">
+  <div class="wrap">
+    <h2>The west face earns its folds</h2>
+    <p class="lead">In Riyadh the hardest sun comes low and late, straight at the west façade. Its form and its glass answer together.</p>
+    <article>
+      <div><h3>West exposure</h3><p>At noon the sun passes overhead and barely touches the wall. By late afternoon it drops low and meets the façade almost head on, which is when the building gains most of its heat.</p>
+        <label for="hour">Drag through the afternoon</label><input id="hour" type="range" min="12" max="18.5" step="0.05" value="16"><output id="hourout" for="hour"></output></div>
+      <canvas id="wSun" role="img" aria-label="Section of the tower with the afternoon sun reaching the west façade"></canvas>
+    </article>
+    <article class="flip">
+      <div><h3>Module redistribution</h3><p>An even screen would shade every window and block every view. The panels were redistributed instead: dense along a diagonal band, open toward the corners where people look out.</p>
+        <div id="redis" role="group" aria-label="Compare the façade"><button type="button">Even screen</button><button type="button">Redistributed</button></div></div>
+      <canvas id="wPan" role="img" aria-label="West elevation, panels redistributed to 40 percent panels and 60 percent glass"></canvas>
+    </article>
+    <article>
+      <div><h3>Low-E glazing</h3><p>Behind the panels the curtain wall is double glazed. A thin metallic coat on the inner side of the outer pane reflects solar heat, argon fills the gap, and daylight still comes through.</p></div>
+      <canvas id="wGls" role="img" aria-label="Section through Low-E double glazing. Heat is reflected, daylight passes."></canvas>
+    </article>
+  </div>
+</section>
+<section id="presentation">
+  <div class="wrap">
+    <h2>The jury presentation</h2>
+    <div id="chapters" role="group" aria-label="Jump to a chapter"></div>
+    <div id="deck" tabindex="0" aria-label="Presentation, 27 pages. Use the arrow keys to turn pages.">
+      <div id="book"></div>
+      <div id="deckbar">
+        <button id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <output id="pg">1 of 27</output>
+        <button id="next" aria-label="Next page"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>
+        <button id="full"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Full screen</span></button>
+      </div>
+    </div>
+    <div id="thumbs" aria-label="All pages"></div>
+  </div>
+</section>
+
+<section id="film">
+  <video id="vid" playsinline controls preload="none" poster="img/film-poster.webp"><source src="film/tiwal-film.mp4" type="video/mp4"></video>
+</section>
+
+<footer id="credits">
+  <div class="wrap">
+    <p class="big"><span lang="ar" dir="rtl">طِوال</span></p>
+    <dl>
+      <div><dt>Designed by</dt><dd>Abdullah Abdulrahman Alzaidi</dd></div>
+      <div><dt>Supervised by</dt><dd>Dr. Ehab Sanad<br>Dr. Essam Al Mahmoud</dd></div>
+      <div><dt>Course</dt><dd>Design Studio 6, Systems</dd></div>
+      <div><dt>Site</dt><dd>King Fahd Road and Anas Ibn Malik Road, Riyadh</dd></div>
+    </dl>
+    <div id="contact"><p>For work opportunities</p><a href="mailto:abdullahabalzaidy@gmail.com">abdullahabalzaidy@gmail.com</a></div>
+    <a class="up" href="#top">Back to the street</a>
+  </div>
+</footer>
+</main>
+<noscript><p style="padding:2rem">This page needs JavaScript for the tower model.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
