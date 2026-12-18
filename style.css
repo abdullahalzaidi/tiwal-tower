@@ -33,7 +33,7 @@ nav a:hover,nav a[aria-current]{background-size:100% 1px}
 #burger{display:none;font-size:15px}
 
 /* journey */
-#top{height:1560vh;position:relative;background:#8f7f8c}
+#top{height:2080vh;position:relative;background:#8f7f8c}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:var(--pale)}
 #stage>*{position:absolute;inset:0}
 #c{width:100%;height:100%}
@@ -205,3 +205,6 @@ dt{font-size:15px}
   #thumbs button{width:88px}#full span{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
+
+.plate .fx{position:absolute;inset:0;mix-blend-mode:screen}
+#climb{width:100%;height:auto;display:block;background:#8d8a8f}

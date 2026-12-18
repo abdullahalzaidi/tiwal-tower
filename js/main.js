@@ -1,4 +1,4 @@
-import { END, PLATES, CAPS, stateAt, altAt, ss } from './journey.js';
+import { END, PLATES, CAPS, stateAt, altAt, baseOf, ss } from './journey.js';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -12,11 +12,12 @@ load(.05);
 
 /* ---------- journey ---------- */
 const top = $('#top'), stage = $('#stage'), canvas = $('#c');
-const plates = PLATES.map(([file, a, b, s0, s1, origin, enter]) => {
+const plates = PLATES.map(([file, a, b, s0, s1, origin, enter, fx]) => {
   const d = el('div', { className: 'plate' }), im = el('img', { alt: '', decoding: 'async' });
-  im.style.transformOrigin = origin; im.style.objectPosition = origin.split(' ')[0] + ' 50%';
+  im.style.transformOrigin = origin; im.style.objectPosition = fx ? origin : origin.split(' ')[0] + ' 50%';
   d.append(im); $('#plates').append(d);
-  return { d, im, a, b, s0, s1, enter, src: `img/${file}${innerWidth * devicePixelRatio < 1300 ? '-m' : ''}.webp` };
+  let fi = null; if (fx) { fi = el('img', { alt: '', className: 'fx' }); fi.style.transformOrigin = origin; fi.style.objectPosition = im.style.objectPosition; d.append(fi); }
+  return { d, im, a, b, s0, s1, enter, fi, fx, src: `img/${file}${innerWidth * devicePixelRatio < 1300 ? '-m' : ''}.webp` };
 });
 const caps = CAPS.map(c => { const d = el('div', { className: 'cap ' + (c.cls || '') }, c.html); $('#caps').append(d); return { d, a: c.at[0], b: c.at[1], mid: c.cls === 'mid' }; });
 const alt = $('#alt'), altBar = alt.querySelector('i'), altEm = alt.querySelector('em'), altN = alt.querySelector('b');
@@ -34,7 +35,7 @@ function resize() {
 function drawPlates(u) {
   for (const p of plates) {
     const on = u > p.a && u < p.b;
-    if (!p.im.src && u > p.a - 16) p.im.src = p.src;
+    if (!p.im.src && u > p.a - 16) { p.im.src = p.src; if (p.fi) p.fi.src = `img/${p.fx[0]}.webp`; }
     p.d.style.visibility = on ? 'visible' : 'hidden'; if (!on) continue;
     const t = (u - p.a) / (p.b - p.a), k = ss(p.a, p.a + 1.3, u), out = 1 - ss(p.b - 1.1, p.b, u), q = (1 - k) * 50;
     const last = plates.some(o => o !== p && o.a < p.b && o.a > p.a);          /* next plate opens over this one */
@@ -42,6 +43,7 @@ function drawPlates(u) {
     p.d.style.clipPath = p.enter === 'doors' ? `inset(0 ${q}%)` : p.enter === 'sweep' ? `polygon(${100 - k * 125}% 0,100% 0,100% 100%,${125 - k * 125}% 100%)` : p.enter === 'lift' ? `inset(${(1 - k) * 100}% 0 0)` : 'none';
     const s = p.s0 * Math.pow(p.s1 / p.s0, t);
     p.im.style.transform = `translate(${mx * -8}px,${my * -6 + (p.enter === 'lift' ? (1 - k) * 60 : 0)}px) scale(${s.toFixed(4)})`;
+    if (p.fi) { const r = ss(p.fx[1], p.fx[2], u); p.fi.style.transform = p.im.style.transform; p.fi.style.webkitMaskImage = p.fi.style.maskImage = `linear-gradient(to top,#000 ${r * 116 - 16}%,transparent ${r * 116}%)`; p.fi.style.opacity = .9 + .1 * Math.sin(u * 3); }
   }
 }
 
@@ -53,7 +55,7 @@ function drawText(u) {
     c.d.style.transform = c.mid ? `translateY(calc(-50% + ${y}px))` : `translateY(${y}px)`;
   }
   const h = altAt(u); altN.textContent = h.toFixed(2); altBar.style.transform = `scaleY(${h / 184.86})`; altEm.style.bottom = h / 184.86 * 100 + '%';
-  const lk = ss(83, 83.6, u) * (1 - ss(86.6, 87.2, u)); lift.style.visibility = lk > .01 ? 'visible' : 'hidden'; lift.style.opacity = lk;
+  const o = baseOf(u), lk = ss(83, 83.6, o) * (1 - ss(86.6, 87.2, o)); lift.style.visibility = lk > .01 ? 'visible' : 'hidden'; lift.style.opacity = lk;
   if (lk > .01) liftN.textContent = String(Math.max(1, Math.round((h - 14.4) / 4.8) + 4)).padStart(2, '0');
 }
 
@@ -171,6 +173,7 @@ addEventListener('scroll', sScroll, { passive: true }); addEventListener('resize
 
 /* ---------- envelope performance ---------- */
 new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect(); import('./west.js').then(m => m.initWest()).catch(console.error); }, { rootMargin: '100% 0px' }).observe($('#west'));
+const loop = $('#climb'); new IntersectionObserver(e => { if (e[0].isIntersecting) loop.play().catch(() => {}); else loop.pause(); }, { threshold: .2 }).observe(loop); if (calm) loop.controls = true;
 /* ---------- presentation ---------- */
 const N = 27, deck = $('#deck'), book = $('#book'), src = i => `deck/${String(i).padStart(2, '0')}.webp`;
 const CH = [['Concept', 1], ['Plans', 3], ['Elevations and sections', 6], ['Renders', 8], ['Structure', 12], ['Envelope', 14], ['Air', 17], ['Lighting', 19], ['Fire and life safety', 21], ['Integration', 24]];

@@ -21,7 +21,7 @@ export const CHAPTERS = [
     cut: 58, far: [205, .30, 330, -6, 80, -2], close: [212, .66, 78, -8, 54, 0],
     labels: [['Core wall', -5.5, 57.8, 5], ['Main beam', -14.9, 57.4, -17.8], ['Secondary beams', -20, 57.4, -11], ['Column', -31.1, 56, 4.9]] },
   { id: 'envelope', name: 'Envelope', title: 'A coat of folded stone', page: 14,
-    text: 'The west face wears a second skin. Folded precast panels stand in front of the curtain wall, close together along a diagonal band and looser toward the corners.',
+    text: 'The west face wears a second skin, shaped after palm climbers. Folded precast panels stand in front of the curtain wall, close together along a diagonal band and looser toward the corners.',
     near: 'One bay, pulled apart. The panels shade the glass, steel rails carry the panels, and floor brackets pass their weight to the slabs.',
     key: [['Folded precast panels', 0xe6d3bd], ['Steel rails and brackets', 0x8b93a3], ['Low-E glass', 0x86b4d6], ['Floor slabs', 0xa79c96]],
     facts: [['Panel height', '478 cm'], ['Panel width', '95 to 120 cm'], ['Vertical offset', '240 cm']],
